@@ -1,0 +1,8 @@
+com\clinique\medecin\repository\MedecinRepository.class
+com\clinique\medecin\controller\MedecinController$Disponibilite.class
+com\clinique\medecin\service\MedecinService.class
+com\clinique\medecin\repository\CreneauRepository.class
+com\clinique\medecin\MsMedecinServiceApplication.class
+com\clinique\medecin\entity\Creneau.class
+com\clinique\medecin\entity\Medecin.class
+com\clinique\medecin\controller\MedecinController.class
