@@ -1,0 +1,802 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "ms-rendezvous-service/1.0.0": {
+        "dependencies": {
+          "Confluent.Kafka": "2.16.0",
+          "Microsoft.Extensions.Http.Resilience": "11.1.0",
+          "MongoDB.Driver": "3.14.2",
+          "OpenTelemetry.Exporter.OpenTelemetryProtocol": "1.22.0",
+          "OpenTelemetry.Extensions.Hosting": "1.22.0",
+          "OpenTelemetry.Instrumentation.AspNetCore": "1.22.0",
+          "OpenTelemetry.Instrumentation.Http": "1.22.0",
+          "Steeltoe.Discovery.Eureka": "4.3.1",
+          "Steeltoe.Discovery.HttpClients": "4.3.1"
+        },
+        "runtime": {
+          "ms-rendezvous-service.dll": {}
+        }
+      },
+      "Confluent.Kafka/2.16.0": {
+        "dependencies": {
+          "librdkafka.redist": "2.16.0"
+        },
+        "runtime": {
+          "lib/net10.0/Confluent.Kafka.dll": {
+            "assemblyVersion": "2.16.0.0",
+            "fileVersion": "2.16.0.0"
+          }
+        }
+      },
+      "DnsClient/1.6.1": {
+        "runtime": {
+          "lib/net5.0/DnsClient.dll": {
+            "assemblyVersion": "1.6.1.0",
+            "fileVersion": "1.6.1.0"
+          }
+        }
+      },
+      "librdkafka.redist/2.16.0": {
+        "runtimeTargets": {
+          "runtimes/linux-arm64/native/alpine-librdkafka.so": {
+            "rid": "linux-arm64",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0"
+          },
+          "runtimes/linux-arm64/native/librdkafka.so": {
+            "rid": "linux-arm64",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0"
+          },
+          "runtimes/linux-s390x/native/librdkafka.so": {
+            "rid": "linux-s390x",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0"
+          },
+          "runtimes/linux-x64/native/alpine-librdkafka.so": {
+            "rid": "linux-x64",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0"
+          },
+          "runtimes/linux-x64/native/centos8-librdkafka.so": {
+            "rid": "linux-x64",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0"
+          },
+          "runtimes/linux-x64/native/librdkafka.so": {
+            "rid": "linux-x64",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0"
+          },
+          "runtimes/osx-arm64/native/librdkafka.dylib": {
+            "rid": "osx-arm64",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0"
+          },
+          "runtimes/osx-x64/native/librdkafka.dylib": {
+            "rid": "osx-x64",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0"
+          },
+          "runtimes/win-x64/native/libcrypto-3-x64.dll": {
+            "rid": "win-x64",
+            "assetType": "native",
+            "fileVersion": "3.6.3.0"
+          },
+          "runtimes/win-x64/native/libcurl.dll": {
+            "rid": "win-x64",
+            "assetType": "native",
+            "fileVersion": "8.21.0.0"
+          },
+          "runtimes/win-x64/native/librdkafka.dll": {
+            "rid": "win-x64",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0"
+          },
+          "runtimes/win-x64/native/librdkafkacpp.dll": {
+            "rid": "win-x64",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0"
+          },
+          "runtimes/win-x64/native/libssl-3-x64.dll": {
+            "rid": "win-x64",
+            "assetType": "native",
+            "fileVersion": "3.6.3.0"
+          },
+          "runtimes/win-x64/native/msvcp140.dll": {
+            "rid": "win-x64",
+            "assetType": "native",
+            "fileVersion": "14.40.33816.0"
+          },
+          "runtimes/win-x64/native/vcruntime140.dll": {
+            "rid": "win-x64",
+            "assetType": "native",
+            "fileVersion": "14.40.33816.0"
+          },
+          "runtimes/win-x64/native/z.dll": {
+            "rid": "win-x64",
+            "assetType": "native",
+            "fileVersion": "1.3.2.0"
+          },
+          "runtimes/win-x64/native/zstd.dll": {
+            "rid": "win-x64",
+            "assetType": "native",
+            "fileVersion": "1.5.7.0"
+          },
+          "runtimes/win-x86/native/libcrypto-3.dll": {
+            "rid": "win-x86",
+            "assetType": "native",
+            "fileVersion": "3.6.3.0"
+          },
+          "runtimes/win-x86/native/libcurl.dll": {
+            "rid": "win-x86",
+            "assetType": "native",
+            "fileVersion": "8.21.0.0"
+          },
+          "runtimes/win-x86/native/librdkafka.dll": {
+            "rid": "win-x86",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0"
+          },
+          "runtimes/win-x86/native/librdkafkacpp.dll": {
+            "rid": "win-x86",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0"
+          },
+          "runtimes/win-x86/native/libssl-3.dll": {
+            "rid": "win-x86",
+            "assetType": "native",
+            "fileVersion": "3.6.3.0"
+          },
+          "runtimes/win-x86/native/msvcp140.dll": {
+            "rid": "win-x86",
+            "assetType": "native",
+            "fileVersion": "14.40.33816.0"
+          },
+          "runtimes/win-x86/native/vcruntime140.dll": {
+            "rid": "win-x86",
+            "assetType": "native",
+            "fileVersion": "14.40.33816.0"
+          },
+          "runtimes/win-x86/native/z.dll": {
+            "rid": "win-x86",
+            "assetType": "native",
+            "fileVersion": "1.3.2.0"
+          },
+          "runtimes/win-x86/native/zstd.dll": {
+            "rid": "win-x86",
+            "assetType": "native",
+            "fileVersion": "1.5.7.0"
+          }
+        }
+      },
+      "Microsoft.Extensions.AmbientMetadata.Application/11.1.0": {
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.AmbientMetadata.Application.dll": {
+            "assemblyVersion": "11.1.0.0",
+            "fileVersion": "11.100.26.60712"
+          }
+        }
+      },
+      "Microsoft.Extensions.Compliance.Abstractions/11.1.0": {
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.Compliance.Abstractions.dll": {
+            "assemblyVersion": "11.1.0.0",
+            "fileVersion": "11.100.26.60712"
+          }
+        }
+      },
+      "Microsoft.Extensions.Compliance.Redaction/11.1.0": {
+        "dependencies": {
+          "Microsoft.Extensions.Compliance.Abstractions": "11.1.0"
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.Compliance.Redaction.dll": {
+            "assemblyVersion": "11.1.0.0",
+            "fileVersion": "11.100.26.60712"
+          }
+        }
+      },
+      "Microsoft.Extensions.DependencyInjection.AutoActivation/11.1.0": {
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.DependencyInjection.AutoActivation.dll": {
+            "assemblyVersion": "11.1.0.0",
+            "fileVersion": "11.100.26.60712"
+          }
+        }
+      },
+      "Microsoft.Extensions.Diagnostics.ExceptionSummarization/11.1.0": {
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.Diagnostics.ExceptionSummarization.dll": {
+            "assemblyVersion": "11.1.0.0",
+            "fileVersion": "11.100.26.60712"
+          }
+        }
+      },
+      "Microsoft.Extensions.Http.Diagnostics/11.1.0": {
+        "dependencies": {
+          "Microsoft.Extensions.Compliance.Redaction": "11.1.0",
+          "Microsoft.Extensions.Telemetry": "11.1.0"
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.Http.Diagnostics.dll": {
+            "assemblyVersion": "11.1.0.0",
+            "fileVersion": "11.100.26.60712"
+          }
+        }
+      },
+      "Microsoft.Extensions.Http.Resilience/11.1.0": {
+        "dependencies": {
+          "Microsoft.Extensions.Http.Diagnostics": "11.1.0",
+          "Microsoft.Extensions.Resilience": "11.1.0"
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.Http.Resilience.dll": {
+            "assemblyVersion": "11.1.0.0",
+            "fileVersion": "11.100.26.60712"
+          }
+        }
+      },
+      "Microsoft.Extensions.Resilience/11.1.0": {
+        "dependencies": {
+          "Microsoft.Extensions.Diagnostics.ExceptionSummarization": "11.1.0",
+          "Microsoft.Extensions.Telemetry.Abstractions": "11.1.0",
+          "Polly.Extensions": "8.7.0",
+          "Polly.RateLimiting": "8.7.0"
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.Resilience.dll": {
+            "assemblyVersion": "11.1.0.0",
+            "fileVersion": "11.100.26.60712"
+          }
+        }
+      },
+      "Microsoft.Extensions.Telemetry/11.1.0": {
+        "dependencies": {
+          "Microsoft.Extensions.AmbientMetadata.Application": "11.1.0",
+          "Microsoft.Extensions.DependencyInjection.AutoActivation": "11.1.0",
+          "Microsoft.Extensions.Telemetry.Abstractions": "11.1.0"
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.Telemetry.dll": {
+            "assemblyVersion": "11.1.0.0",
+            "fileVersion": "11.100.26.60712"
+          }
+        }
+      },
+      "Microsoft.Extensions.Telemetry.Abstractions/11.1.0": {
+        "dependencies": {
+          "Microsoft.Extensions.Compliance.Abstractions": "11.1.0"
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.Telemetry.Abstractions.dll": {
+            "assemblyVersion": "11.1.0.0",
+            "fileVersion": "11.100.26.60712"
+          }
+        }
+      },
+      "MongoDB.Bson/3.14.2": {
+        "runtime": {
+          "lib/net6.0/MongoDB.Bson.dll": {
+            "assemblyVersion": "3.14.2.0",
+            "fileVersion": "3.14.2.0"
+          }
+        }
+      },
+      "MongoDB.Driver/3.14.2": {
+        "dependencies": {
+          "DnsClient": "1.6.1",
+          "MongoDB.Bson": "3.14.2",
+          "SharpCompress": "0.48.1",
+          "Snappier": "1.3.1",
+          "ZstdSharp.Port": "0.7.3"
+        },
+        "runtime": {
+          "lib/net6.0/MongoDB.Driver.dll": {
+            "assemblyVersion": "3.14.2.0",
+            "fileVersion": "3.14.2.0"
+          }
+        }
+      },
+      "OpenTelemetry/1.22.0": {
+        "dependencies": {
+          "OpenTelemetry.Api.ProviderBuilderExtensions": "1.22.0"
+        },
+        "runtime": {
+          "lib/net10.0/OpenTelemetry.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.22.0.2305"
+          }
+        }
+      },
+      "OpenTelemetry.Api/1.22.0": {
+        "dependencies": {
+          "System.Diagnostics.DiagnosticSource": "11.0.0"
+        },
+        "runtime": {
+          "lib/net10.0/OpenTelemetry.Api.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.22.0.2305"
+          }
+        }
+      },
+      "OpenTelemetry.Api.ProviderBuilderExtensions/1.22.0": {
+        "dependencies": {
+          "OpenTelemetry.Api": "1.22.0"
+        },
+        "runtime": {
+          "lib/net10.0/OpenTelemetry.Api.ProviderBuilderExtensions.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.22.0.2305"
+          }
+        }
+      },
+      "OpenTelemetry.Exporter.OpenTelemetryProtocol/1.22.0": {
+        "dependencies": {
+          "OpenTelemetry": "1.22.0"
+        },
+        "runtime": {
+          "lib/net10.0/OpenTelemetry.Exporter.OpenTelemetryProtocol.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.22.0.2305"
+          }
+        }
+      },
+      "OpenTelemetry.Extensions.Hosting/1.22.0": {
+        "dependencies": {
+          "OpenTelemetry": "1.22.0"
+        },
+        "runtime": {
+          "lib/net10.0/OpenTelemetry.Extensions.Hosting.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.22.0.2305"
+          }
+        }
+      },
+      "OpenTelemetry.Instrumentation.AspNetCore/1.22.0": {
+        "dependencies": {
+          "OpenTelemetry.Api.ProviderBuilderExtensions": "1.22.0"
+        },
+        "runtime": {
+          "lib/net10.0/OpenTelemetry.Instrumentation.AspNetCore.dll": {
+            "assemblyVersion": "1.22.0.1681",
+            "fileVersion": "1.22.0.1681"
+          }
+        }
+      },
+      "OpenTelemetry.Instrumentation.Http/1.22.0": {
+        "dependencies": {
+          "OpenTelemetry.Api.ProviderBuilderExtensions": "1.22.0"
+        },
+        "runtime": {
+          "lib/net10.0/OpenTelemetry.Instrumentation.Http.dll": {
+            "assemblyVersion": "1.22.0.1691",
+            "fileVersion": "1.22.0.1691"
+          }
+        }
+      },
+      "Polly.Core/8.7.0": {
+        "runtime": {
+          "lib/net8.0/Polly.Core.dll": {
+            "assemblyVersion": "8.0.0.0",
+            "fileVersion": "8.7.0.5801"
+          }
+        }
+      },
+      "Polly.Extensions/8.7.0": {
+        "dependencies": {
+          "Polly.Core": "8.7.0"
+        },
+        "runtime": {
+          "lib/net8.0/Polly.Extensions.dll": {
+            "assemblyVersion": "8.0.0.0",
+            "fileVersion": "8.7.0.5801"
+          }
+        }
+      },
+      "Polly.RateLimiting/8.7.0": {
+        "dependencies": {
+          "Polly.Core": "8.7.0"
+        },
+        "runtime": {
+          "lib/net8.0/Polly.RateLimiting.dll": {
+            "assemblyVersion": "8.0.0.0",
+            "fileVersion": "8.7.0.5801"
+          }
+        }
+      },
+      "SharpCompress/0.48.1": {
+        "runtime": {
+          "lib/net10.0/SharpCompress.dll": {
+            "assemblyVersion": "0.48.1.0",
+            "fileVersion": "0.48.1.0"
+          }
+        }
+      },
+      "Snappier/1.3.1": {
+        "runtime": {
+          "lib/net8.0/Snappier.dll": {
+            "assemblyVersion": "1.3.1.0",
+            "fileVersion": "1.3.1.0"
+          }
+        }
+      },
+      "Steeltoe.Common/4.3.1": {
+        "runtime": {
+          "lib/net10.0/Steeltoe.Common.dll": {
+            "assemblyVersion": "4.3.1.0",
+            "fileVersion": "4.3.1.0"
+          }
+        }
+      },
+      "Steeltoe.Common.Certificates/4.3.1": {
+        "dependencies": {
+          "Steeltoe.Common": "4.3.1"
+        },
+        "runtime": {
+          "lib/net10.0/Steeltoe.Common.Certificates.dll": {
+            "assemblyVersion": "4.3.1.0",
+            "fileVersion": "4.3.1.0"
+          }
+        }
+      },
+      "Steeltoe.Common.Hosting/4.3.1": {
+        "dependencies": {
+          "Steeltoe.Common": "4.3.1"
+        },
+        "runtime": {
+          "lib/net10.0/Steeltoe.Common.Hosting.dll": {
+            "assemblyVersion": "4.3.1.0",
+            "fileVersion": "4.3.1.0"
+          }
+        }
+      },
+      "Steeltoe.Common.Http/4.3.1": {
+        "dependencies": {
+          "Steeltoe.Common": "4.3.1",
+          "Steeltoe.Common.Certificates": "4.3.1"
+        },
+        "runtime": {
+          "lib/net10.0/Steeltoe.Common.Http.dll": {
+            "assemblyVersion": "4.3.1.0",
+            "fileVersion": "4.3.1.0"
+          }
+        }
+      },
+      "Steeltoe.Configuration.Abstractions/4.3.1": {
+        "dependencies": {
+          "Steeltoe.Common": "4.3.1"
+        },
+        "runtime": {
+          "lib/net10.0/Steeltoe.Configuration.Abstractions.dll": {
+            "assemblyVersion": "4.3.1.0",
+            "fileVersion": "4.3.1.0"
+          }
+        }
+      },
+      "Steeltoe.Configuration.CloudFoundry/4.3.1": {
+        "dependencies": {
+          "Steeltoe.Common.Hosting": "4.3.1",
+          "Steeltoe.Configuration.Abstractions": "4.3.1"
+        },
+        "runtime": {
+          "lib/net10.0/Steeltoe.Configuration.CloudFoundry.dll": {
+            "assemblyVersion": "4.3.1.0",
+            "fileVersion": "4.3.1.0"
+          }
+        }
+      },
+      "Steeltoe.Discovery.Eureka/4.3.1": {
+        "dependencies": {
+          "Steeltoe.Common.Certificates": "4.3.1",
+          "Steeltoe.Common.Http": "4.3.1",
+          "Steeltoe.Configuration.CloudFoundry": "4.3.1"
+        },
+        "runtime": {
+          "lib/net10.0/Steeltoe.Discovery.Eureka.dll": {
+            "assemblyVersion": "4.3.1.0",
+            "fileVersion": "4.3.1.0"
+          }
+        }
+      },
+      "Steeltoe.Discovery.HttpClients/4.3.1": {
+        "dependencies": {
+          "Steeltoe.Common.Http": "4.3.1"
+        },
+        "runtime": {
+          "lib/net10.0/Steeltoe.Discovery.HttpClients.dll": {
+            "assemblyVersion": "4.3.1.0",
+            "fileVersion": "4.3.1.0"
+          }
+        }
+      },
+      "System.Diagnostics.DiagnosticSource/11.0.0": {
+        "runtime": {
+          "lib/net10.0/System.Diagnostics.DiagnosticSource.dll": {
+            "assemblyVersion": "11.0.0.0",
+            "fileVersion": "11.0.26.53018"
+          }
+        }
+      },
+      "ZstdSharp.Port/0.7.3": {
+        "runtime": {
+          "lib/net7.0/ZstdSharp.dll": {
+            "assemblyVersion": "0.7.3.0",
+            "fileVersion": "0.7.3.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "ms-rendezvous-service/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Confluent.Kafka/2.16.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-BREXaSYr9BrXpaJ7S4TTSIhI6q5amIjxoxJGbvKLQjAG/08hs223UDt60j42JdCgtD+aFYuduG/oP/tHqNJt8w==",
+      "path": "confluent.kafka/2.16.0",
+      "hashPath": "confluent.kafka.2.16.0.nupkg.sha512"
+    },
+    "DnsClient/1.6.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-4H/f2uYJOZ+YObZjpY9ABrKZI+JNw3uizp6oMzTXwDw6F+2qIPhpRl/1t68O/6e98+vqNiYGu+lswmwdYUy3gg==",
+      "path": "dnsclient/1.6.1",
+      "hashPath": "dnsclient.1.6.1.nupkg.sha512"
+    },
+    "librdkafka.redist/2.16.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-cr/wX7+G/rqOwN88Imxxco+OMGG6XslgSFh9xMb3utHY7/iWfssD2AY9MF7rsGdGm+mGuRw+1IQ+Zslris9IoQ==",
+      "path": "librdkafka.redist/2.16.0",
+      "hashPath": "librdkafka.redist.2.16.0.nupkg.sha512"
+    },
+    "Microsoft.Extensions.AmbientMetadata.Application/11.1.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-B1SOsjgqDmfUDdR17zncHrMdoMronwrp0gA1/T3YwCEkCI9lLqmb6Q8J5I3PVkdmwineo8upIN1b/GQZmFQGFw==",
+      "path": "microsoft.extensions.ambientmetadata.application/11.1.0",
+      "hashPath": "microsoft.extensions.ambientmetadata.application.11.1.0.nupkg.sha512"
+    },
+    "Microsoft.Extensions.Compliance.Abstractions/11.1.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-7dwf+1jIu8UhUDTfalHKus+s2X6Vt1aA/3SrGTaKsk1ArGWXOMgCld4tIjr2Sn2iJm/8QQX4ytQQotxx7mk8Sg==",
+      "path": "microsoft.extensions.compliance.abstractions/11.1.0",
+      "hashPath": "microsoft.extensions.compliance.abstractions.11.1.0.nupkg.sha512"
+    },
+    "Microsoft.Extensions.Compliance.Redaction/11.1.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-TMBdIPl82B2p68k2tXsl28fKirB/lmmw7IfP0b+03xV2FDJg+z2Wj32FB4QIBdST11O05hb8iN0ZwsLEWyx+sA==",
+      "path": "microsoft.extensions.compliance.redaction/11.1.0",
+      "hashPath": "microsoft.extensions.compliance.redaction.11.1.0.nupkg.sha512"
+    },
+    "Microsoft.Extensions.DependencyInjection.AutoActivation/11.1.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-snnCfxbbmfJPPk3pyhaLNkjQKyaZCf8d8QC4gkJpPr4aOmh/9uHqS6SSCvFcbzzpm+O+iAwcy82/91eyeVbBwQ==",
+      "path": "microsoft.extensions.dependencyinjection.autoactivation/11.1.0",
+      "hashPath": "microsoft.extensions.dependencyinjection.autoactivation.11.1.0.nupkg.sha512"
+    },
+    "Microsoft.Extensions.Diagnostics.ExceptionSummarization/11.1.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-6E2nXUjeEE90Q4LqXcFJydB84bCBld0Agef7eWQGp9uJW2qW5gxwSU7zGlYilOSeaW6VRUB/a0G18BhAIMBFQA==",
+      "path": "microsoft.extensions.diagnostics.exceptionsummarization/11.1.0",
+      "hashPath": "microsoft.extensions.diagnostics.exceptionsummarization.11.1.0.nupkg.sha512"
+    },
+    "Microsoft.Extensions.Http.Diagnostics/11.1.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-LD5WE/vKCthno8R/CYTaNwdZEGNJAOygQtyVpwa3Zg8GkYuCreonVphFVDff3yxRdR7kMOg53PocFQG+KSH4bw==",
+      "path": "microsoft.extensions.http.diagnostics/11.1.0",
+      "hashPath": "microsoft.extensions.http.diagnostics.11.1.0.nupkg.sha512"
+    },
+    "Microsoft.Extensions.Http.Resilience/11.1.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-YUiWYdv039kKPqCg2fT7GLvZyMomgTREdlNCALK+Bqh0jlvioLqVqmqgZ4IVk/mE2bMCO5kdgRRiK0u8DeA7Gg==",
+      "path": "microsoft.extensions.http.resilience/11.1.0",
+      "hashPath": "microsoft.extensions.http.resilience.11.1.0.nupkg.sha512"
+    },
+    "Microsoft.Extensions.Resilience/11.1.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-x1cqPwlNmskapJbukwyVissA/RlNU/34pv2JwRpVRHUnmYXOsmd8SKF0Dz5Nl9mRehvP1hQcQjQlf4qCPAkIcA==",
+      "path": "microsoft.extensions.resilience/11.1.0",
+      "hashPath": "microsoft.extensions.resilience.11.1.0.nupkg.sha512"
+    },
+    "Microsoft.Extensions.Telemetry/11.1.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-bkoAv0zahmF18r8xNStTf3TI4UmNFvaQvUZ1IDVITp7yDj0fY36mB1LT+Nr/YoXUpZB+/lS73gg1fNj+BxxxEg==",
+      "path": "microsoft.extensions.telemetry/11.1.0",
+      "hashPath": "microsoft.extensions.telemetry.11.1.0.nupkg.sha512"
+    },
+    "Microsoft.Extensions.Telemetry.Abstractions/11.1.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-7DNtZVxihWDdqE8pXrD1T/lZ5o49rv1u12wdD+Jv/PIRDfE5nA6UCFk6PUwH2/gdZAv3QIciSZEI/PTEwBxZxQ==",
+      "path": "microsoft.extensions.telemetry.abstractions/11.1.0",
+      "hashPath": "microsoft.extensions.telemetry.abstractions.11.1.0.nupkg.sha512"
+    },
+    "MongoDB.Bson/3.14.2": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-hz8lPIMbL+aX7qDRIxO74bO71n0BN3oVdXO1a5Fn+MyXtk8PuqLNzoayxfhKoa9yFMEHea7oRFyuweGSl7pCgQ==",
+      "path": "mongodb.bson/3.14.2",
+      "hashPath": "mongodb.bson.3.14.2.nupkg.sha512"
+    },
+    "MongoDB.Driver/3.14.2": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-0Ns7DrYiqqIriE7eAN/TjcTXdCkF9kXc1orainwR5hXV76+AghLG5+psgx8Vv+WH582qZ0jNMIvDNy8jqjwuYA==",
+      "path": "mongodb.driver/3.14.2",
+      "hashPath": "mongodb.driver.3.14.2.nupkg.sha512"
+    },
+    "OpenTelemetry/1.22.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-2If8d0CrCh4QP8xyYCt5vqP/fgtNB6aTAbT/nmsCO05YrP0WTMY1rSSE/BoQR52O3c7cwIPuTb85XQzvHrgtDw==",
+      "path": "opentelemetry/1.22.0",
+      "hashPath": "opentelemetry.1.22.0.nupkg.sha512"
+    },
+    "OpenTelemetry.Api/1.22.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-jwdJu1EkhXpWXtWGrCXR+/pfp0LgmDnuozKYBrf4qzq89ZMTcCLArMRV0AaNipOv418bSJPIxZlN7fNYNSMQVw==",
+      "path": "opentelemetry.api/1.22.0",
+      "hashPath": "opentelemetry.api.1.22.0.nupkg.sha512"
+    },
+    "OpenTelemetry.Api.ProviderBuilderExtensions/1.22.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-pHPXlxF2+beanv9Nvt0YwxLxWNojQ22wiPnXFbd0MG3QyV8sw5V0TdiFdRySobaAu1X2i5m89+TMCx9zQ/EeVA==",
+      "path": "opentelemetry.api.providerbuilderextensions/1.22.0",
+      "hashPath": "opentelemetry.api.providerbuilderextensions.1.22.0.nupkg.sha512"
+    },
+    "OpenTelemetry.Exporter.OpenTelemetryProtocol/1.22.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-sSj6QVRBSBfpMJXjJFJRJPr42YInUSXJz2jyFqTpVwM1EOdwOwxblFOoXqqyZYgyxd8FDwShhmarBbLeW1nyxw==",
+      "path": "opentelemetry.exporter.opentelemetryprotocol/1.22.0",
+      "hashPath": "opentelemetry.exporter.opentelemetryprotocol.1.22.0.nupkg.sha512"
+    },
+    "OpenTelemetry.Extensions.Hosting/1.22.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-carHs4AXV6LbGN0R72tV3nEuwGCg5E4oxfPLbroijAF2CXq2+aXnmJG85/9sV78s3vW+Dc3x85zdwlQbJ9TWXg==",
+      "path": "opentelemetry.extensions.hosting/1.22.0",
+      "hashPath": "opentelemetry.extensions.hosting.1.22.0.nupkg.sha512"
+    },
+    "OpenTelemetry.Instrumentation.AspNetCore/1.22.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-iQNbF/bs5Ra6ty8w+D5IZ6yaSIErt/pNxTbHVBTH9vX1ba7TYCZ5FdHbYtG50XH5DFad3PRQe/VSFiZ3Us0zpg==",
+      "path": "opentelemetry.instrumentation.aspnetcore/1.22.0",
+      "hashPath": "opentelemetry.instrumentation.aspnetcore.1.22.0.nupkg.sha512"
+    },
+    "OpenTelemetry.Instrumentation.Http/1.22.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-FV25aCegveLIbNT7RvOJeq1+CvwmEYTMFJr+OPAw9+6WS+y/LuV6GOTfAqxp4yVDkrKx/VVuLqD4uPV6IwaznQ==",
+      "path": "opentelemetry.instrumentation.http/1.22.0",
+      "hashPath": "opentelemetry.instrumentation.http.1.22.0.nupkg.sha512"
+    },
+    "Polly.Core/8.7.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-BS2t+nsBer16PIebCEPNBK5fgMisADQyRCd7K+BgkMWpFmSaiYE+rVVNpFhGRqUkJmNSLmw0uCNzHHWfgml28Q==",
+      "path": "polly.core/8.7.0",
+      "hashPath": "polly.core.8.7.0.nupkg.sha512"
+    },
+    "Polly.Extensions/8.7.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-qWLAolrrRkkmDRhQTWZRAxUWxoCmOvcTeFAb8DLEr/nroroq7zypWYvefX9W8h+gGIxRphB+DS0bXOohK8/rpA==",
+      "path": "polly.extensions/8.7.0",
+      "hashPath": "polly.extensions.8.7.0.nupkg.sha512"
+    },
+    "Polly.RateLimiting/8.7.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-PjbRSHNc0nCKYW26tXRuvj6gNny4HJOa2MHm5cZocyULYaNoGXnl5Q8Q1qKZB25d82E95B5pFvL2Kz6Yjh27GA==",
+      "path": "polly.ratelimiting/8.7.0",
+      "hashPath": "polly.ratelimiting.8.7.0.nupkg.sha512"
+    },
+    "SharpCompress/0.48.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-SqGaVniGG943Gph/gHhUQUiZPyC7y0tXZyMf0/B2oGsMav9dqs7JJOuUA+xOkwKYaWM2TM7aZQjNK91f4bX71A==",
+      "path": "sharpcompress/0.48.1",
+      "hashPath": "sharpcompress.0.48.1.nupkg.sha512"
+    },
+    "Snappier/1.3.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-DOdDQiO8YZ5rBtVLY+6CmR1yp9WYoJRgEEktPBrR0tEj9QO2djA/zv0O3DX0OZpEAfosbY8pytQ9tQUogwQsEA==",
+      "path": "snappier/1.3.1",
+      "hashPath": "snappier.1.3.1.nupkg.sha512"
+    },
+    "Steeltoe.Common/4.3.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-FVP6WPLZVf1tujseTRjLXZS1UphYNTmsyKxyAdNIUaT11D6/g2XsFVBqMGUZmeavDWAXXYTTP6MfNoR2Dtar3Q==",
+      "path": "steeltoe.common/4.3.1",
+      "hashPath": "steeltoe.common.4.3.1.nupkg.sha512"
+    },
+    "Steeltoe.Common.Certificates/4.3.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-YViZ8kLtY1klSPQol8vvdTpyGf2AQwKmK6bNvQaVNBexhNfPji4DrJ0cBxvObsK9dDzHNTAKIypFrgn4EUTulg==",
+      "path": "steeltoe.common.certificates/4.3.1",
+      "hashPath": "steeltoe.common.certificates.4.3.1.nupkg.sha512"
+    },
+    "Steeltoe.Common.Hosting/4.3.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-EqpwI6KMlP1CYXlyaujOHqAMZUYTooOF0ytlzxJ+r+7+crAqZBJrhUc0mwatCgM/jnd2V94zsESEF7e+PqvafA==",
+      "path": "steeltoe.common.hosting/4.3.1",
+      "hashPath": "steeltoe.common.hosting.4.3.1.nupkg.sha512"
+    },
+    "Steeltoe.Common.Http/4.3.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-ZdBwdeC8t8aUKhltM9mpYbUIze1XUNQvnZ5uWiTP6h1DfsT8CZ8e1rx/06Ww0QZ2BIRYl9jN8O+d16ecc9MELw==",
+      "path": "steeltoe.common.http/4.3.1",
+      "hashPath": "steeltoe.common.http.4.3.1.nupkg.sha512"
+    },
+    "Steeltoe.Configuration.Abstractions/4.3.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-DVng2885VLlgdE2EJpj0tWdSa1wB249DXTGldEn1iobwSP7mSksn3c1v/yTeaX2dnKsaMtYy+EIfqNTxsebLgQ==",
+      "path": "steeltoe.configuration.abstractions/4.3.1",
+      "hashPath": "steeltoe.configuration.abstractions.4.3.1.nupkg.sha512"
+    },
+    "Steeltoe.Configuration.CloudFoundry/4.3.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-C+CDWk1iFPUFmA3ctIZIyJMlyZYoERJpVoDvY6QRZqacUY6m7DLsNpJ4oh/poIknwiGPD2Ir/nFU6Ov3eJYpPA==",
+      "path": "steeltoe.configuration.cloudfoundry/4.3.1",
+      "hashPath": "steeltoe.configuration.cloudfoundry.4.3.1.nupkg.sha512"
+    },
+    "Steeltoe.Discovery.Eureka/4.3.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-oM+CrispGnQxso7EObnELuVvzq7HANhiMxQYu37ItuyMA9/buROWPQjwu9fBYH0j+oWOtDclG7uSx1TEo69wbg==",
+      "path": "steeltoe.discovery.eureka/4.3.1",
+      "hashPath": "steeltoe.discovery.eureka.4.3.1.nupkg.sha512"
+    },
+    "Steeltoe.Discovery.HttpClients/4.3.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-zEvBUwZIvzdnUtZEYGQlh0sS5CE3Chfok3PzLoqYCvWe0OVuN7+GbONcocVY0B9SXtcnRgVyQQvI+PR87gNkDQ==",
+      "path": "steeltoe.discovery.httpclients/4.3.1",
+      "hashPath": "steeltoe.discovery.httpclients.4.3.1.nupkg.sha512"
+    },
+    "System.Diagnostics.DiagnosticSource/11.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-+boRR9uSKiIPtFeRLGwO5xylhDF80xpwM+dmk5jgIqqeUKLbujGkGICMTKqQrBzKO6fIp8BU8DV6YZkQukqo3A==",
+      "path": "system.diagnostics.diagnosticsource/11.0.0",
+      "hashPath": "system.diagnostics.diagnosticsource.11.0.0.nupkg.sha512"
+    },
+    "ZstdSharp.Port/0.7.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-U9Ix4l4cl58Kzz1rJzj5hoVTjmbx1qGMwzAcbv1j/d3NzrFaESIurQyg+ow4mivCgkE3S413y+U9k4WdnEIkRA==",
+      "path": "zstdsharp.port/0.7.3",
+      "hashPath": "zstdsharp.port.0.7.3.nupkg.sha512"
+    }
+  }
+}
