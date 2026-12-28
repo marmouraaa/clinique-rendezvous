@@ -1,4 +1,1 @@
-.venv/
-__pycache__/
-.pytest_cache/
-.env
+# Aucune exclusion propre a ce service : voir le .gitignore a la racine du depot

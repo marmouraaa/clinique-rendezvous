@@ -1,0 +1,2 @@
+# Seuls les dossiers .vscode sont exclus du depot (a tous les niveaux)
+.vscode/
