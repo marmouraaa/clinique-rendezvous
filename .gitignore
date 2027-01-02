@@ -1,2 +1,10 @@
-# Seuls les dossiers .vscode sont exclus du depot (a tous les niveaux)
 .vscode/
+.idea/
+
+# Resultats de compilation : jamais dans Git, seulement les sources
+bin/
+obj/
+target/
+__pycache__/
+.pytest_cache/
+.venv/

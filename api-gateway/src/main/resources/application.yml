@@ -1,0 +1,52 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  config:
+    import: optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888}
+  cloud:
+    loadbalancer:
+      cache:
+        ttl: 5s
+    gateway:
+      server:
+        webflux:
+          # lb:// : l'adresse du service est cherchee dans Eureka.
+          routes:
+            - id: medecins
+              uri: lb://ms-medecin-service
+              predicates:
+                - Path=/medecins/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: medecins
+                    fallbackUri: forward:/fallback/medecin
+            - id: patients
+              uri: lb://ms-patient-service
+              predicates:
+                - Path=/patients/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: patients
+                    fallbackUri: forward:/fallback/patient
+            - id: rendezvous
+              uri: lb://ms-rendezvous-service
+              predicates:
+                - Path=/rendezvous/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: rendezvous
+                    fallbackUri: forward:/fallback/rendezvous
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+    registry-fetch-interval-seconds: 5
+  instance:
+    prefer-ip-address: true

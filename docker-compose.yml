@@ -1,0 +1,175 @@
+# Lancement : docker compose up --build -d
+# Arret :     docker compose down        (ajouter -v pour vider les bases)
+#
+# Les adresses et mots de passe sont ici ; les reglages fonctionnels sont dans le Config Server.
+name: clinique
+
+services:
+
+  # ---------- Infrastructure ----------
+  config-server:
+    build: ./config-server
+    ports:
+      - "8888:8888"
+    healthcheck:
+      # Les images JRE n'ont pas forcement curl : bash teste l'ouverture du port.
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8888"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  eureka-server:
+    build: ./eureka-server
+    ports:
+      - "8761:8761"
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8761"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  kafka:
+    image: apache/kafka:4.4.0
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      # DOCKER : entre conteneurs (kafka:9092). HOST : depuis le PC (localhost:29092).
+      KAFKA_LISTENERS: DOCKER://:9092,CONTROLLER://:9093,HOST://:29092
+      KAFKA_ADVERTISED_LISTENERS: DOCKER://kafka:9092,HOST://localhost:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: DOCKER:PLAINTEXT,CONTROLLER:PLAINTEXT,HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: DOCKER
+      # Un seul broker : pas de replication possible.
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+    ports:
+      - "29092:29092"
+    healthcheck:
+      test: ["CMD", "/opt/kafka/bin/kafka-topics.sh", "--bootstrap-server", "localhost:9092", "--list"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+
+  # ---------- Bases de donnees (une par service) ----------
+  medecin-db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: medecin_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin123
+    ports:
+      - "5433:5432"
+    volumes:
+      - medecin_db_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d medecin_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  patient-db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: patient_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin123
+    ports:
+      - "5434:5432"
+    volumes:
+      - patient_db_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d patient_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  rendezvous-db:
+    image: mongo:8
+    ports:
+      - "27018:27017"
+    volumes:
+      - rendezvous_db_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+
+  # ---------- Microservices ----------
+  ms-medecin-service:
+    build: ./ms-medecin-service
+    environment:
+      CONFIG_SERVER_URL: http://config-server:8888
+      EUREKA_URL: http://eureka-server:8761/eureka/
+      DB_HOST: medecin-db
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: admin123
+      TZ: Africa/Tunis
+    ports:
+      - "8081:8081"
+    depends_on:
+      config-server: { condition: service_healthy }
+      eureka-server: { condition: service_healthy }
+      medecin-db: { condition: service_healthy }
+    restart: on-failure
+
+  ms-rendezvous-service:
+    build: ./ms-rendezvous-service
+    environment:
+      CONFIG_SERVER_URL: http://config-server:8888
+      EUREKA_URL: http://eureka-server:8761/eureka/
+      Eureka__Client__RegistryFetchIntervalSeconds: 5
+      MONGO_HOST: rendezvous-db
+      MONGO_PORT: 27017
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      TZ: Africa/Tunis
+    ports:
+      - "8082:8082"
+    depends_on:
+      config-server: { condition: service_healthy }
+      eureka-server: { condition: service_healthy }
+      rendezvous-db: { condition: service_healthy }
+      kafka: { condition: service_healthy }
+    restart: on-failure
+
+  ms-patient-service:
+    build: ./ms-patient-service
+    environment:
+      CONFIG_SERVER_URL: http://config-server:8888
+      EUREKA_URL: http://eureka-server:8761/eureka/
+      DB_HOST: patient-db
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: admin123
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      TZ: Africa/Tunis
+    ports:
+      - "8083:8083"
+    depends_on:
+      config-server: { condition: service_healthy }
+      eureka-server: { condition: service_healthy }
+      patient-db: { condition: service_healthy }
+      kafka: { condition: service_healthy }
+    restart: on-failure
+
+  # ---------- Point d'entree ----------
+  api-gateway:
+    build: ./api-gateway
+    environment:
+      CONFIG_SERVER_URL: http://config-server:8888
+      EUREKA_URL: http://eureka-server:8761/eureka/
+    ports:
+      - "8080:8080"
+    depends_on:
+      config-server: { condition: service_healthy }
+      eureka-server: { condition: service_healthy }
+    restart: on-failure
+
+volumes:
+  medecin_db_data:
+  patient_db_data:
+  rendezvous_db_data:
